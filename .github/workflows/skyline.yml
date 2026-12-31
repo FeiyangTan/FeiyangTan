@@ -1,0 +1,46 @@
+# Draws the contribution graph as a night skyline once a day and puts the picture on the
+# `output` branch, where README.md shows it.
+name: skyline
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # once a day, 05:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/skyline.yml]
+
+permissions:
+  contents: write # only to push the picture to the `output` branch
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+
+      # Third-party generator (pinkpixel-dev/skyline v1.0.0), pinned to an exact commit so it
+      # cannot change under us. It only reads the public contribution calendar.
+      - name: Draw the skyline
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir dist
+          go run github.com/pinkpixel-dev/skyline@94de552702714fe600cbbdd6a33f0e72a7cb1d9f \
+            -theme neon -svg dist/skyline.svg "${{ github.repository_owner }}"
+
+      # Replace the `output` branch with today's picture; it keeps no history.
+      - name: Publish to the output branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git -C dist init -q -b output
+          git -C dist config user.name "github-actions[bot]"
+          git -C dist config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C dist add -A
+          git -C dist commit -q -m "Update skyline"
+          git -C dist push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
