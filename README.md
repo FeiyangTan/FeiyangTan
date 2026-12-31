@@ -1,19 +1,11 @@
+<div align="center">
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="Jimmy. Full-stack engineer, backend first. Go, TypeScript, AI agents." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FeiyangTan/FeiyangTan/output/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/FeiyangTan/FeiyangTan/output/snake-light.svg" alt="A snake eating my contribution graph" width="100%">
 </picture>
 
-### 👋 Hi, I'm Jimmy
-
-I'm a full-stack engineer who spends most of the day on the backend. Go is my default, TypeScript is what I reach for when a browser is involved, and lately much of my work is putting AI agents into products where a person still makes the final call.
-
-### 🔭 Now building
-
-- **[Creator One](https://creator1.club)**: a workspace for TikTok Shop sellers to find creators, send invites, manage samples, and track the videos and sales those creators bring in. I work across the Go backend, the TikTok gateway, the web app and the AI agents that take over the repetitive steps.
-- **UNLOC**: a wholesale platform for TikTok Shop and Whatnot live sellers. I work on the commerce backend, the staff dashboard and the storefront.
-- **AI agents in production**: agents that propose and act inside limits a person sets. Approve, edit or skip.
-
-### 🧰 Stack
+<br>
 
 ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -27,10 +19,4 @@ I'm a full-stack engineer who spends most of the day on the backend. Go is my de
 ![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
 ![Solidity](https://img.shields.io/badge/Solidity-363636?style=flat-square&logo=solidity&logoColor=white)
 
-### ⛓️ Before this
-
-Blockchain. The public repositories below are from that time: smart-contract case studies in Solidity and a small blockchain written in Go.
-
-### 🎓 Education
-
-Arizona State University · University at Buffalo
+</div>
